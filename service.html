@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - eRowth Digital Marketing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #00ff87;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            color: #000000;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 135, 0.4);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 135, 0.1) 0%, transparent 70%);
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.5; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+        }
+        
+        @keyframes floatBox1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -40px) rotate(5deg); }
+            66% { transform: translate(-20px, -30px) rotate(-5deg); }
+        }
+        
+        @keyframes floatBox2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-40px, 30px) rotate(-8deg); }
+            66% { transform: translate(25px, 40px) rotate(8deg); }
+        }
+        
+        @keyframes floatBox3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(35px, 25px) rotate(10deg); }
+            66% { transform: translate(-30px, 35px) rotate(-10deg); }
+        }
+        
+        .floating-box {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1) 0%, rgba(96, 239, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            z-index: 0;
+        }
+        
+        .floating-box-1 {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            left: 10%;
+            animation: floatBox1 8s ease-in-out infinite;
+        }
+        
+        .floating-box-2 {
+            width: 100px;
+            height: 100px;
+            top: 45%;
+            right: 15%;
+            animation: floatBox2 10s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        .floating-box-3 {
+            width: 90px;
+            height: 90px;
+            bottom: 20%;
+            left: 20%;
+            animation: floatBox3 12s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        .floating-box-4 {
+            width: 110px;
+            height: 110px;
+            top: 30%;
+            right: 8%;
+            animation: floatBox1 9s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+        
+        .floating-box-5 {
+            width: 85px;
+            height: 85px;
+            bottom: 35%;
+            right: 25%;
+            animation: floatBox2 11s ease-in-out infinite;
+            animation-delay: 4s;
+        }
+        
+        .floating-box-6 {
+            width: 95px;
+            height: 95px;
+            top: 60%;
+            left: 12%;
+            animation: floatBox3 10s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+        
+        .floating-box-15 {
+            width: 88px;
+            height: 88px;
+            top: 25%;
+            left: 5%;
+            animation: floatBox2 14s ease-in-out infinite;
+            animation-delay: 5s;
+        }
+        
+        .floating-box-16 {
+            width: 102px;
+            height: 102px;
+            bottom: 30%;
+            right: 18%;
+            animation: floatBox1 13s ease-in-out infinite;
+            animation-delay: 6s;
+        }
+        
+        .floating-box-17 {
+            width: 78px;
+            height: 78px;
+            top: 50%;
+            right: 5%;
+            animation: floatBox3 11s ease-in-out infinite;
+            animation-delay: 2.5s;
+        }
+        
+        .floating-box-18 {
+            width: 92px;
+            height: 92px;
+            bottom: 15%;
+            left: 18%;
+            animation: floatBox2 15s ease-in-out infinite;
+            animation-delay: 4.5s;
+        }
+        
+        .page-header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-header p {
+            font-size: 1.3rem;
+            color: #999999;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .services .floating-box-7 {
+            width: 105px;
+            height: 105px;
+            top: 10%;
+            right: 10%;
+            animation: floatBox1 13s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        .services .floating-box-8 {
+            width: 88px;
+            height: 88px;
+            bottom: 20%;
+            left: 8%;
+            animation: floatBox2 14s ease-in-out infinite;
+            animation-delay: 3.5s;
+        }
+        
+        .services .floating-box-9 {
+            width: 92px;
+            height: 92px;
+            top: 40%;
+            left: 5%;
+            animation: floatBox3 12s ease-in-out infinite;
+            animation-delay: 5s;
+        }
+        
+        .services .floating-box-10 {
+            width: 98px;
+            height: 98px;
+            bottom: 35%;
+            right: 12%;
+            animation: floatBox1 15s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff87;
+            box-shadow: 0 10px 40px rgba(0, 255, 135, 0.2);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.2) 0%, rgba(96, 239, 255, 0.2) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        
+        .service-card p {
+            color: #999999;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features li {
+            color: #cccccc;
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00ff87;
+            font-weight: bold;
+        }
+        
+        .learn-more {
+            color: #00ff87;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s;
+        }
+        
+        .learn-more:hover {
+            gap: 1rem;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.05) 0%, rgba(96, 239, 255, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .process .floating-box-11 {
+            width: 110px;
+            height: 110px;
+            top: 15%;
+            left: 8%;
+            animation: floatBox2 11s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        .process .floating-box-12 {
+            width: 95px;
+            height: 95px;
+            bottom: 20%;
+            right: 10%;
+            animation: floatBox3 13s ease-in-out infinite;
+            animation-delay: 4s;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        
+        .section-header p {
+            font-size: 1.3rem;
+            color: #999999;
+        }
+        
+        .process-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.2) 0%, rgba(96, 239, 255, 0.2) 100%);
+            border: 2px solid #00ff87;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #00ff87;
+        }
+        
+        .process-step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .process-step p {
+            color: #999999;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section .floating-box-13 {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            right: 15%;
+            animation: floatBox1 12s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        .cta-section .floating-box-14 {
+            width: 90px;
+            height: 90px;
+            bottom: 25%;
+            left: 12%;
+            animation: floatBox2 14s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+        
+        .cta-container {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1) 0%, rgba(96, 239, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 30px;
+            padding: 5rem 3rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-container h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-container p {
+            font-size: 1.3rem;
+            color: #cccccc;
+            margin-bottom: 2.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            color: #000000;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 135, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: #000000;
+            border-top: 1px solid #1a1a1a;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p,
+        .footer-column a {
+            color: #999999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #00ff87;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        
+        .social-icon:hover {
+            background: #00ff87;
+            color: #000000;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1a1a1a;
+            color: #666666;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-container {
+                padding: 3rem 2rem;
+            }
+            
+            .cta-container h2 {
+                font-size: 2rem;
+            }
+            
+            .floating-box {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">eRowth</div>
+            <ul class="nav-links">
+                <li><a href="./home.html">Home</a></li>
+                <li><a href="./website.html">Services</a></li>
+                <li><a href="./aboutus.html">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <!-- Floating Boxes -->
+        <div class="floating-box floating-box-1"></div>
+        <div class="floating-box floating-box-2"></div>
+        <div class="floating-box floating-box-3"></div>
+        <div class="floating-box floating-box-4"></div>
+        <div class="floating-box floating-box-5"></div>
+        <div class="floating-box floating-box-6"></div>
+        
+        <h1>Our <span class="gradient-text">Services</span></h1>
+        <p>Comprehensive digital marketing solutions designed to accelerate your business growth and maximize ROI</p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <!-- Floating Boxes -->
+        <div class="floating-box floating-box-7"></div>
+        <div class="floating-box floating-box-8"></div>
+        <div class="floating-box floating-box-9"></div>
+        <div class="floating-box floating-box-10"></div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Social Media Marketing</h3>
+                <p>Build engaged communities and amplify your brand voice across all major social platforms</p>
+                <ul class="service-features">
+                    <li>Content strategy & planning</li>
+                    <li>Community management</li>
+                    <li>Influencer partnerships</li>
+                    <li>Social media advertising</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Performance Marketing</h3>
+                <p>ROI-focused campaigns with data-driven optimization for maximum conversion rates</p>
+                <ul class="service-features">
+                    <li>Conversion rate optimization</li>
+                    <li>A/B testing & analytics</li>
+                    <li>Multi-channel campaigns</li>
+                    <li>Performance tracking</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Google Ads</h3>
+                <p>Strategic PPC campaigns that put you at the top of search results and drive qualified traffic</p>
+                <ul class="service-features">
+                    <li>Search & display ads</li>
+                    <li>Shopping campaigns</li>
+                    <li>Remarketing strategies</li>
+                    <li>Bid management</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Meta Ads</h3>
+                <p>Precision-targeted Facebook and Instagram campaigns that reach your ideal customers</p>
+                <ul class="service-features">
+                    <li>Audience targeting</li>
+                    <li>Creative development</li>
+                    <li>Instagram & Facebook ads</li>
+                    <li>Lead generation campaigns</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>SEO</h3>
+                <p>Boost organic rankings and visibility with technical SEO and content optimization strategies</p>
+                <ul class="service-features">
+                    <li>Technical SEO audits</li>
+                    <li>Keyword research</li>
+                    <li>On-page optimization</li>
+                    <li>Link building</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Website Development</h3>
+                <p>Beautiful, fast, and conversion-optimized websites that deliver exceptional user experiences</p>
+                <ul class="service-features">
+                    <li>Responsive design</li>
+                    <li>E-commerce solutions</li>
+                    <li>CMS integration</li>
+                    <li>Performance optimization</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✍️</div>
+                <h3>Content Creation</h3>
+                <p>Compelling content that tells your story and engages audiences across all digital channels</p>
+                <ul class="service-features">
+                    <li>Blog & article writing</li>
+                    <li>Video production</li>
+                    <li>Graphic design</li>
+                    <li>Content calendars</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💡</div>
+                <h3>Branding & Strategy</h3>
+                <p>Develop a powerful brand identity and comprehensive digital strategy for long-term success</p>
+                <ul class="service-features">
+                    <li>Brand identity design</li>
+                    <li>Market research</li>
+                    <li>Competitive analysis</li>
+                    <li>Strategic planning</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📧</div>
+                <h3>Email Marketing</h3>
+                <p>Personalized email campaigns that nurture leads and drive customer retention and loyalty</p>
+                <ul class="service-features">
+                    <li>Campaign design</li>
+                    <li>List segmentation</li>
+                    <li>Automation workflows</li>
+                    <li>A/B testing</li>
+                </ul>
+                <a href="#" class="learn-more">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <!-- Floating Boxes -->
+        <div class="floating-box floating-box-11"></div>
+        <div class="floating-box floating-box-12"></div>
+        
+        <div class="section-header">
+            <h2>Our <span class="gradient-text">Process</span></h2>
+            <p>A proven methodology that delivers results</p>
+        </div>
+        
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Discovery</h3>
+                <p>We dive deep into your business, goals, and target audience to understand what drives success</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Strategy</h3>
+                <p>Develop a customized digital marketing strategy tailored to your unique needs and objectives</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Execution</h3>
+                <p>Launch and manage campaigns with precision, leveraging best practices and cutting-edge tools</p>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Optimization</h3>
+                <p>Continuously monitor, test, and refine to maximize performance and ROI</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <!-- Floating Boxes -->
+        <div class="floating-box floating-box-13"></div>
+        <div class="floating-box floating-box-14"></div>
+        
+        <div class="cta-container">
+            <h2>Ready to <span class="gradient-text">Get Started?</span></h2>
+            <p>Let's discuss how our services can help you achieve your business goals</p>
+            <button class="btn-primary">Schedule a Consultation</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="gradient-text">eRowth</h3>
+                    <p>Transforming brands through innovative digital marketing solutions</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <a href="#">Social Media</a>
+                    <a href="#">Performance Marketing</a>
+                    <a href="#">SEO</a>
+                    <a href="#">Web Development</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <div class="social-icon">f</div>
+                        <div class="social-icon">t</div>
+                        <div class="social-icon">in</div>
+                        <div class="social-icon">ig</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 eRowth. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

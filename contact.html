@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - eRowth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #00ff87;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            color: #000000;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 135, 0.4);
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 135, 0.1) 0%, transparent 70%);
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.5; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+        }
+        
+        @keyframes floatBox1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -40px) rotate(5deg); }
+            66% { transform: translate(-20px, -30px) rotate(-5deg); }
+        }
+        
+        @keyframes floatBox2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-40px, 30px) rotate(-8deg); }
+            66% { transform: translate(25px, 40px) rotate(8deg); }
+        }
+        
+        @keyframes floatBox3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(35px, 25px) rotate(10deg); }
+            66% { transform: translate(-30px, 35px) rotate(-10deg); }
+        }
+        
+        .floating-box {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1) 0%, rgba(96, 239, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            z-index: 0;
+        }
+        
+        .floating-box-1 {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            left: 10%;
+            animation: floatBox1 8s ease-in-out infinite;
+        }
+        
+        .floating-box-2 {
+            width: 100px;
+            height: 100px;
+            top: 45%;
+            right: 15%;
+            animation: floatBox2 10s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        .floating-box-3 {
+            width: 90px;
+            height: 90px;
+            bottom: 20%;
+            left: 20%;
+            animation: floatBox3 12s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        .floating-box-4 {
+            width: 110px;
+            height: 110px;
+            top: 30%;
+            right: 8%;
+            animation: floatBox1 9s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+        
+        .floating-box-5 {
+            width: 80px;
+            height: 80px;
+            bottom: 35%;
+            right: 25%;
+            animation: floatBox2 11s ease-in-out infinite;
+            animation-delay: 4s;
+        }
+        
+        .floating-box-6 {
+            width: 95px;
+            height: 95px;
+            top: 60%;
+            left: 12%;
+            animation: floatBox3 10s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+        
+        .page-header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-header p {
+            font-size: 1.3rem;
+            color: #999999;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Contact Content */
+        .contact-content {
+            padding: 4rem 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        
+        /* Contact Info */
+        .contact-info {
+            position: sticky;
+            top: 120px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+            margin-bottom: 2rem;
+        }
+        
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ffffff;
+        }
+        
+        .info-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            align-items: start;
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 255, 135, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+        
+        .info-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+        
+        .info-text p {
+            color: #999999;
+            font-size: 0.95rem;
+        }
+        
+        .info-text a {
+            color: #00ff87;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .info-text a:hover {
+            color: #60efff;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background: #00ff87;
+            color: #000000;
+            transform: translateY(-5px);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #cccccc;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #333333;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00ff87;
+            background: rgba(0, 255, 135, 0.05);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 180px;
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        .form-group select option {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 0.2rem;
+            cursor: pointer;
+            accent-color: #00ff87;
+        }
+        
+        .checkbox-group label {
+            color: #999999;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            color: #000000;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px rgba(0, 255, 135, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 0 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .map-container {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666666;
+        }
+        
+        /* Footer */
+        footer {
+            background: #000000;
+            border-top: 1px solid #1a1a1a;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p,
+        .footer-column a {
+            color: #999999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #00ff87;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1a1a1a;
+            color: #666666;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .contact-info {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">eRowth</div>
+            <ul class="nav-links">
+                <li><a href="./home.html">Home</a></li>
+                <li><a href="./website.html">Services</a></li>
+                <li><a href="./aboutus.html">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <!-- Floating Boxes -->
+        <div class="floating-box floating-box-1"></div>
+        <div class="floating-box floating-box-2"></div>
+        <div class="floating-box floating-box-3"></div>
+        <div class="floating-box floating-box-4"></div>
+        <div class="floating-box floating-box-5"></div>
+        <div class="floating-box floating-box-6"></div>
+        
+        <h1>Get in <span class="gradient-text">Touch</span></h1>
+        <p>Ready to transform your digital presence? Let's start the conversation and create something amazing together.</p>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content">
+        <div class="contact-grid">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="info-card">
+                    <h3>Contact <span class="gradient-text">Information</span></h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"></div>
+                        <div class="info-text">
+                            <h4>Visit Us</h4>
+                            <p>123 Digital Avenue<br>Marketing District<br>City, State 12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"></div>
+                        <div class="info-text">
+                            <h4>Email Us</h4>
+                            <p><a href="mailto:hello@erowth.com">hello@erowth.com</a><br>
+                            <a href="mailto:support@erowth.com">support@erowth.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"></div>
+                        <div class="info-text">
+                            <h4>Call Us</h4>
+                            <p><a href="tel:+1234567890">+1 (234) 567-890</a><br>
+                            Mon - Fri: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <div class="social-icon">f</div>
+                        <div class="social-icon">t</div>
+                        <div class="social-icon">in</div>
+                        <div class="social-icon">ig</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+1 (234) 567-890">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" placeholder="Your Company">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Service Interested In *</label>
+                        <select required>
+                            <option value="">Select a service</option>
+                            <option>Social Media Marketing</option>
+                            <option>Performance Marketing</option>
+                            <option>Google Ads</option>
+                            <option>Meta Ads</option>
+                            <option>SEO</option>
+                            <option>Website Development</option>
+                            <option>Content Creation</option>
+                            <option>Branding & Strategy</option>
+                            <option>Email Marketing</option>
+                            <option>Multiple Services</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Budget Range</label>
+                        <select>
+                            <option value="">Select budget range</option>
+                            <option>$1,000 - $5,000</option>
+                            <option>$5,000 - $10,000</option>
+                            <option>$10,000 - $25,000</option>
+                            <option>$25,000 - $50,000</option>
+                            <option>$50,000+</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Project Details *</label>
+                        <textarea placeholder="Tell us about your project, goals, and how we can help you succeed..." required></textarea>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to receive communications from eRowth and understand that I can unsubscribe at any time.</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="map-container">
+            <p>📍 Map integration goes here (Google Maps embed)</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="gradient-text">eRowth</h3>
+                    <p>Transforming brands through innovative digital marketing solutions</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <a href="#">Social Media</a>
+                    <a href="#">Performance Marketing</a>
+                    <a href="#">SEO</a>
+                    <a href="#">Web Development</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <div class="social-icon">f</div>
+                        <div class="social-icon">t</div>
+                        <div class="social-icon">in</div>
+                        <div class="social-icon">ig</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 eRowth. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

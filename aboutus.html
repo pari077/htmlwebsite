@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - eRowth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #00ff87;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            color: #000000;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 135, 0.4);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 255, 135, 0.15) 0%, transparent 70%);
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0px); }
+            50% { transform: translateX(-50%) translateY(-30px); }
+        }
+
+        @keyframes floatBox1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -40px) rotate(5deg); }
+            66% { transform: translate(-20px, -30px) rotate(-5deg); }
+        }
+        
+        @keyframes floatBox2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-40px, 30px) rotate(-8deg); }
+            66% { transform: translate(25px, 40px) rotate(8deg); }
+        }
+        
+        @keyframes floatBox3 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(35px, 25px) rotate(10deg); }
+            66% { transform: translate(-30px, 35px) rotate(-10deg); }
+        }
+        
+        .floating-box {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1) 0%, rgba(96, 239, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 255, 135, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            z-index: 0;
+        }
+        
+        .floating-box-1 {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            left: 15%;
+            animation: floatBox1 8s ease-in-out infinite;
+        }
+        
+        .floating-box-2 {
+            width: 100px;
+            height: 100px;
+            top: 60%;
+            right: 20%;
+            animation: floatBox2 10s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        
+        .floating-box-3 {
+            width: 90px;
+            height: 90px;
+            bottom: 25%;
+            left: 25%;
+            animation: floatBox3 12s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+        
+        .floating-box-4 {
+            width: 110px;
+            height: 110px;
+            top: 35%;
+            right: 15%;
+            animation: floatBox1 9s ease-in-out infinite;
+            animation-delay: 3s;
+        }
+        
+        .floating-box-5 {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            right: 30%;
+            animation: floatBox2 11s ease-in-out infinite;
+            animation-delay: 4s;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            color: #999999;
+            margin-bottom: 2rem;
+        }
+
+        /* Story Section */
+        .story {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .story-content h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-visual {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1) 0%, rgba(96, 239, 255, 0.1) 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 135, 0.2);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-visual::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 255, 135, 0.3) 0%, transparent 70%);
+            top: 20%;
+            left: 20%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .story-visual::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(96, 239, 255, 0.3) 0%, transparent 70%);
+            bottom: 20%;
+            right: 20%;
+            animation: float 10s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        /* Values Section */
+        .values {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.05) 0%, rgba(96, 239, 255, 0.05) 100%);
+        }
+
+        .values-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            color: #999999;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff87;
+            box-shadow: 0 10px 40px rgba(0, 255, 135, 0.2);
+        }
+
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.2) 0%, rgba(96, 239, 255, 0.2) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .value-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .value-card p {
+            color: #999999;
+            font-size: 1.05rem;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            border-color: #00ff87;
+            box-shadow: 0 10px 40px rgba(0, 255, 135, 0.2);
+        }
+
+        .member-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.2) 0%, rgba(96, 239, 255, 0.2) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .member-info {
+            padding: 2rem;
+        }
+
+        .member-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: #00ff87;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .member-info p {
+            color: #999999;
+            font-size: 0.95rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.05) 0%, rgba(96, 239, 255, 0.05) 100%);
+        }
+        
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-item p {
+            color: #999999;
+            font-size: 1.1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(0, 255, 135, 0.1) 0%, rgba(96, 239, 255, 0.1) 100%);
+            padding: 4rem 2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 255, 135, 0.2);
+        }
+
+        .cta-box h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            font-size: 1.3rem;
+            color: #999999;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+            color: #000000;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 135, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #000000;
+            border-top: 1px solid #1a1a1a;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p,
+        .footer-column a {
+            color: #999999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #00ff87;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        
+        .social-icon:hover {
+            background: #00ff87;
+            color: #000000;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1a1a1a;
+            color: #666666;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .story-content h2,
+            .cta-box h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">eRowth</div>
+            <ul class="nav-links">
+                <li><a href="./home.html">Home</a></li>
+                <li><a href="./website.html">Services</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+            </ul>
+            <button class="cta-button">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Floating Boxes -->
+        <div class="floating-box floating-box-1"></div>
+        <div class="floating-box floating-box-2"></div>
+        <div class="floating-box floating-box-3"></div>
+        <div class="floating-box floating-box-4"></div>
+        <div class="floating-box floating-box-5"></div>
+        
+        <div class="hero-content">
+            <h1>About <span class="gradient-text">eRowth</span></h1>
+            <p>
+                We're a team of passionate digital marketing experts dedicated to transforming brands and driving measurable growth in the digital landscape
+            </p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story">
+        <div class="story-grid">
+            <div class="story-content">
+                <h2>Our <span class="gradient-text">Story</span></h2>
+                <p>
+                    Founded with a vision to revolutionize digital marketing, eRowth has grown from a small startup to a leading digital marketing agency trusted by brands worldwide.
+                </p>
+                <p>
+                    Our journey began with a simple belief: that every business deserves access to world-class digital marketing strategies that drive real results. Today, we've helped hundreds of companies transform their digital presence and achieve unprecedented growth.
+                </p>
+                <p>
+                    We combine cutting-edge technology, data-driven insights, and creative excellence to deliver campaigns that not only meet but exceed our clients' expectations.
+                </p>
+            </div>
+            <div class="story-visual">
+                <div style="position: relative; z-index: 1; text-align: center;">
+                    <div style="font-size: 5rem; margin-bottom: 1rem;"></div>
+                    <h3 style="font-size: 2rem; margin-bottom: 0.5rem;">Since 2020</h3>
+                    <p style="color: #999999;">Growing Together</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values">
+        <div class="values-container">
+            <div class="section-header">
+                <h2>Our <span class="gradient-text">Values</span></h2>
+                <p>The principles that guide everything we do</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h3>Results-Driven</h3>
+                    <p>We focus on delivering measurable outcomes that directly impact your business growth and ROI</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h3>Innovation</h3>
+                    <p>We stay ahead of digital trends and leverage cutting-edge tools to give you a competitive advantage</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h3>Partnership</h3>
+                    <p>Your success is our success. We work as an extension of your team, invested in your growth</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h3>Transparency</h3>
+                    <p>Clear communication, honest reporting, and full visibility into campaign performance at all times</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h3>Agility</h3>
+                    <p>We adapt quickly to changes in the digital landscape to keep your campaigns performing optimally</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon"></div>
+                    <h3>Creativity</h3>
+                    <p>We blend data with creativity to craft campaigns that capture attention and drive engagement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+        <div class="section-header">
+            <h2>Meet Our <span class="gradient-text">Team</span></h2>
+            <p>The talented people behind your success</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-image"></div>
+                <div class="member-info">
+                    <h3>Rajesh Kumar</h3>
+                    <div class="member-role">Founder & CEO</div>
+                    <p>15+ years of experience in digital marketing strategy and business growth</p>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-image"></div>
+                <div class="member-info">
+                    <h3>Priya Sharma</h3>
+                    <div class="member-role">Head of Strategy</div>
+                    <p>Expert in performance marketing and data analytics with a proven track record</p>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-image"></div>
+                <div class="member-info">
+                    <h3>Amit Patel</h3>
+                    <div class="member-role">Creative Director</div>
+                    <p>Award-winning creative professional specializing in brand storytelling</p>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-image"></div>
+                <div class="member-info">
+                    <h3>Sneha Reddy</h3>
+                    <div class="member-role">Head of SEO</div>
+                    <p>Technical SEO specialist with expertise in organic growth strategies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h3>1000+</h3>
+                <p>Projects Completed</p>
+            </div>
+            <div class="stat-item">
+                <h3>250%</h3>
+                <p>Average ROI Increase</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Team Members</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Ready to <span class="gradient-text">Grow Together?</span></h2>
+            <p>Let's discuss how we can help transform your digital presence and drive real results</p>
+            <a href="./contact.html" class="btn-primary">Start Your Journey</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3 class="gradient-text">eRowth</h3>
+                    <p>Transforming brands through innovative digital marketing solutions</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <a href="#">Social Media</a>
+                    <a href="#">Performance Marketing</a>
+                    <a href="#">SEO</a>
+                    <a href="#">Web Development</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <a href="./about.html">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="./contact.html">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <div class="social-icon">f</div>
+                        <div class="social-icon">t</div>
+                        <div class="social-icon">in</div>
+                        <div class="social-icon">ig</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 eRowth. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
